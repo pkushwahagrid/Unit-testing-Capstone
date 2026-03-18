@@ -1,19 +1,36 @@
-import { GlobalCounter } from './index';
+import { GlobalCounter } from 'tasks/task5';
 
 describe('GlobalCounter', () => {
-  it('has initial value "0"', () => {
-    // write isolated test
+  it('has initial value 0', () => {
+    jest.isolateModules(() => {
+      const { GlobalCounter: Counter } = require('tasks/task5');
+      expect(Counter.getValue()).toBe(0);
+    });
   });
 
   it('increments counter', () => {
-    // write another isolated test
+    jest.isolateModules(() => {
+      const { GlobalCounter: Counter } = require('tasks/task5');
+      Counter.increment();
+      expect(Counter.getValue()).toBe(1);
+    });
   });
 
   it('decrements value', () => {
-    // your tests could be here
+    jest.isolateModules(() => {
+      const { GlobalCounter: Counter } = require('tasks/task5');
+      Counter.decrement();
+      expect(Counter.getValue()).toBe(-1);
+    });
   });
 
   it('multiplies counter', () => {
-    // you won't believe :)
+    jest.isolateModules(() => {
+      const { GlobalCounter: Counter } = require('tasks/task5');
+      Counter.increment();
+      Counter.increment();
+      Counter.multiply(3);
+      expect(Counter.getValue()).toBe(6);
+    });
   });
 });
